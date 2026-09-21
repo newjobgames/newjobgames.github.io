@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Job Games - Mobil Uygulama & Oyun Geliştirici</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .card a {
+      display: inline-block;
+      text-align: center;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+    .card a:hover {
+      background-color: #1d4ed8;
+    }
+    footer {
+      margin-top: auto;
+      padding-top: 40px;
+      color: #64748b;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>New Job Games</h1>
+    <p class="subtitle">Mobil Oyun ve Uygulama Geliştirme Stüdyosu</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      
+      <!-- Yevmiye Takip -->
+      <div class="card">
+        <div>
+          <h2>Yevmiye Takip</h2>
+          <p>Yevmiyelerinizi, mesailerinizi ve avanslarınızı tek uygulamada kolayca yönetin. Günlük, aylık ve yıllık kazancınızı takip edin.</p>
+        </div>
+        <a href="https://newjobgames.github.io/YevmiyeDefter/">Uygulamayı İncele</a>
+      </div>
+
+      <!-- Car Park Drift Simulator -->
+      <div class="card">
+        <div>
+          <h2>Car Park Drift Simulator</h2>
+          <p>Gerçekçi araç fizikleri ve zorlu park parkurlarıyla heyecan dolu bir drift ve park etme simülasyon deneyimi.</p>
+        </div>
+        <a href="https://play.google.com/store" target="_blank">Oyunu İncele</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 New Job Games. Tüm hakları saklıdır.
+  </footer>
+
+</body>
+</html>
