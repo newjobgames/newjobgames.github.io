@@ -3,242 +3,929 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Job Games | Yenilikçi Mobil Oyun & Uygulama Stüdyosu</title>
-  <meta name="description" content="New Job Games, kullanıcı dostu finansal araçlar ve sürükleyici mobil simülasyon oyunları geliştiren bağımsız bir stüdyodur.">
-  
-  <!-- Google Fonts: Inter -->
+  <title>New Job Games | Yeni Nesil Mobil Deneyimler & Dijital Çözümler</title>
+  <meta name="description" content="New Job Games, veri güvenliği odaklı mobil finans çözümleri ve yüksek performanslı mobil simülasyon oyunları geliştiren kurumsal dijital ürün stüdyosudur.">
+  <meta name="keywords" content="New Job Games, Yevmiye Takip, Car Park Drift Simulator, Mobil Oyun, Finans Uygulaması, iOS, Android">
+
+  <!-- Google Fonts: Inter & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Lucide Icons -->
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
           },
           colors: {
             brand: {
-              50: '#f0f7ff',
-              500: '#0284c7',
-              600: '#0369a1',
-              accent: '#38bdf8'
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            },
+            corp: {
+              bg: '#070b14',
+              surface: '#0f172a',
+              card: '#131e36',
+              border: '#1e293b',
+              accent: '#6366f1'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
             }
           }
         }
       }
     }
   </script>
-</head>
-<body class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-sky-500 selection:text-white">
 
-  <!-- Arka Plan Işık Efektleri -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-sky-600/15 blur-[120px] rounded-full"></div>
-    <div class="absolute top-[600px] -right-20 w-[400px] h-[400px] bg-indigo-600/10 blur-[100px] rounded-full"></div>
+  <style>
+    /* Kurumsal ızgara arka plan deseni */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.15);
+    }
+  </style>
+</head>
+
+<body class="bg-[#070b14] text-slate-200 font-sans antialiased selection:bg-sky-500 selection:text-white relative overflow-x-hidden min-h-screen">
+
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-grid-pattern">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[850px] h-[550px] bg-gradient-to-tr from-sky-600/20 via-indigo-600/15 to-transparent blur-[140px] rounded-full"></div>
+    <div class="absolute top-[40%] -left-40 w-[500px] h-[500px] bg-blue-700/10 blur-[130px] rounded-full"></div>
+    <div class="absolute bottom-10 right-0 w-[600px] h-[600px] bg-indigo-500/10 blur-[150px] rounded-full"></div>
   </div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0b0f19]/80 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
-          NJ
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#070b14]/85 border-b border-slate-800/80 transition-all duration-300" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Marka / Logo -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 flex items-center justify-center font-display font-bold text-white shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-all">
+          <span class="tracking-tighter text-lg">NJ</span>
+          <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 border-2 border-[#070b14] rounded-full"></div>
         </div>
-        <span class="text-xl font-bold tracking-tight text-white">New Job Games</span>
+        <div>
+          <span class="text-xl font-display font-bold tracking-tight text-white block group-hover:text-sky-300 transition-colors">
+            New Job Games
+          </span>
+          <span class="text-[10px] uppercase font-semibold tracking-wider text-slate-400 block -mt-1">
+            Studio & Digital Labs
+          </span>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-        <a href="#projects" class="hover:text-white transition-colors">Projelerimiz</a>
-        <a href="#about" class="hover:text-white transition-colors">Hakkımızda</a>
-        <a href="#contact" class="hover:text-white transition-colors">İletişim</a>
+      <!-- Masaüstü Navigasyon -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-sky-400 transition-colors py-1">Kurumsal</a>
+        <a href="#solutions" class="hover:text-sky-400 transition-colors py-1">Portföy & Çözümler</a>
+        <a href="#technology" class="hover:text-sky-400 transition-colors py-1">Teknoloji & Kalite</a>
+        <a href="#metrics" class="hover:text-sky-400 transition-colors py-1">İstatistikler</a>
+        <a href="#faq" class="hover:text-sky-400 transition-colors py-1">SSS</a>
       </nav>
 
-      <a href="#projects" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider text-sky-400 border border-sky-500/30 rounded-lg hover:bg-sky-500/10 transition-colors">
-        Ürünleri Keşfet
-      </a>
+      <!-- Sağ Aksiyonlar: Dil seçimi ve CTA -->
+      <div class="hidden sm:flex items-center gap-4">
+        <!-- Dil Seçimi Butonu -->
+        <div class="relative">
+          <button id="langToggleBtn" onclick="toggleLanguage()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-700 bg-slate-800/70 hover:bg-slate-700 text-slate-300 flex items-center gap-1.5 transition-colors">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span id="currentLangLabel">TR</span>
+          </button>
+        </div>
+
+        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 rounded-xl shadow-md shadow-sky-500/20 hover:shadow-sky-500/30 transition-all duration-200">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span>İletişime Geç</span>
+        </a>
+      </div>
+
+      <!-- Mobil Menü Butonu -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Menüyü Aç/Kapat">
+        <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobil Açılır Menü -->
+    <div id="mobileMenu" class="hidden lg:hidden border-b border-slate-800 bg-[#070b14]/95 px-6 py-5 backdrop-blur-xl">
+      <div class="flex flex-col gap-4 text-sm font-medium">
+        <a href="#about" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-sky-400 py-2 border-b border-slate-800/50">Kurumsal</a>
+        <a href="#solutions" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-sky-400 py-2 border-b border-slate-800/50">Portföy & Çözümler</a>
+        <a href="#technology" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-sky-400 py-2 border-b border-slate-800/50">Teknoloji & Kalite</a>
+        <a href="#metrics" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-sky-400 py-2 border-b border-slate-800/50">İstatistikler</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-sky-400 py-2 border-b border-slate-800/50">SSS</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="text-sky-400 font-semibold py-2">İletişime Geç &rarr;</a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-4xl mx-auto px-6 pt-24 pb-20 text-center">
-    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300 text-xs font-semibold mb-6">
-      <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-      Dijital Deneyimler Üretiyoruz
-    </div>
-    
-    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight text-white mb-6">
-      Hayatı Kolaylaştıran Araçlar, <br>
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">Heyecan Dolu Oyunlar.</span>
-    </h1>
+  <main>
+    <section class="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto">
+          
+          <!-- Kurumsal Rozet -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300 text-xs font-semibold mb-8 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Resmi Kurumsal Portföy & Geliştirme Stüdyosu</span>
+          </div>
 
-    <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
-      Mobil dünyaya yönelik pratik finans çözümleri ve gerçekçi simülasyon oyunları tasarlıyoruz. Güvenli, sade ve kullanıcı odaklı yapımlarla karşınızdayız.
-    </p>
+          <!-- Ana Başlık -->
+          <h1 class="text-4xl sm:text-6xl md:text-6xl font-extrabold font-display tracking-tight text-white leading-[1.15] mb-6">
+            Yeni Nesil Mobil Deneyimler ve 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-400">
+              Yüksek Standartlı Çözümler
+            </span>
+          </h1>
 
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="#projects" class="px-6 py-3.5 bg-sky-500 hover:bg-sky-400 text-white font-semibold rounded-xl shadow-lg shadow-sky-500/25 transition-all">
-        Geliştirdiğimiz Projeler
-      </a>
-      <a href="#contact" class="px-6 py-3.5 bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 font-semibold rounded-xl transition-all">
-        Bize Ulaşın
-      </a>
-    </div>
-  </section>
+          <!-- Açıklama -->
+          <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed mb-10 max-w-2xl mx-auto">
+            New Job Games, operasyonel iş akışlarını kolaylaştıran finans araçları ve oyuncuları büyüleyen simülasyon deneyimleri tasarlar. Güvenlik, performans ve estetikten ödün vermeden üretiyoruz.
+          </p>
 
-  <!-- Projects Section -->
-  <section id="projects" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
-    <div class="mb-12">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">Portföy</h2>
-      <p class="text-3xl font-bold text-white tracking-tight">Öne Çıkan Uygulamalar ve Oyunlar</p>
-    </div>
+          <!-- Eyleme Geçirici Butonlar (CTA) -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a href="#solutions" class="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-sky-500/25 transition-all text-sm flex items-center justify-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>Ürün ve Çözümleri İncele</span>
+            </a>
+            <a href="#about" class="w-full sm:w-auto px-7 py-3.5 bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-semibold rounded-xl transition-all text-sm flex items-center justify-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 text-slate-400"></i>
+              <span>Kurumsal Vizyonumuz</span>
+            </a>
+          </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Güven İndikatörü / Platform Destekleri -->
+          <div class="pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-8 text-slate-400 text-xs font-medium">
+            <span class="flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i> KVKK & GDPR Uyumlu Mimari</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="apple" class="w-4 h-4 text-slate-300"></i> iOS Native Performans</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="play" class="w-4 h-4 text-sky-400"></i> Android Ekosistemi</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="cpu" class="w-4 h-4 text-indigo-400"></i> Optimize Motorlar</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="metrics" class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        
+        <div class="glass-card p-6 rounded-2xl text-center border-slate-800/80">
+          <div class="text-3xl sm:text-4xl font-extrabold font-display text-white mb-1">
+            <span class="counter" data-target="25000">0</span>+
+          </div>
+          <div class="text-xs uppercase tracking-wider font-semibold text-sky-400 mb-1">Toplam İndirme</div>
+          <p class="text-xs text-slate-400">Mobil mağazalarda global erişim</p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl text-center border-slate-800/80">
+          <div class="text-3xl sm:text-4xl font-extrabold font-display text-emerald-400 mb-1">
+            4.8<span class="text-lg text-emerald-500">/5</span>
+          </div>
+          <div class="text-xs uppercase tracking-wider font-semibold text-emerald-400 mb-1">Kullanıcı Memnuniyeti</div>
+          <p class="text-xs text-slate-400">Kullanıcı yorumları & geri bildirim</p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl text-center border-slate-800/80">
+          <div class="text-3xl sm:text-4xl font-extrabold font-display text-white mb-1">
+            %99.9
+          </div>
+          <div class="text-xs uppercase tracking-wider font-semibold text-indigo-400 mb-1">Hizmet Sürekliliği</div>
+          <p class="text-xs text-slate-400">Veri senkronizasyonu ve stabilite</p>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl text-center border-slate-800/80">
+          <div class="text-3xl sm:text-4xl font-extrabold font-display text-sky-400 mb-1">
+            2+
+          </div>
+          <div class="text-xs uppercase tracking-wider font-semibold text-sky-400 mb-1">Aktif Ana Ürün</div>
+          <p class="text-xs text-slate-400">Sürekli güncellenen ürün ailesi</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="solutions" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Kurumsal Çözümler & Ürün Portföyü
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+            Geliştirdiğimiz Seçkin Yapımlar
+          </h2>
+        </div>
+
+        <!-- Portföy Filtreleme Butonları -->
+        <div class="flex items-center gap-2 p-1.5 rounded-xl bg-slate-900 border border-slate-800 self-start md:self-auto">
+          <button onclick="filterPortfolio('all')" id="filter-all" class="portfolio-filter-btn px-4 py-2 text-xs font-medium rounded-lg transition-all bg-sky-500 text-white shadow-sm">
+            Tümü
+          </button>
+          <button onclick="filterPortfolio('utility')" id="filter-utility" class="portfolio-filter-btn px-4 py-2 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition-all">
+            Finans & Verimlilik
+          </button>
+          <button onclick="filterPortfolio('gaming')" id="filter-gaming" class="portfolio-filter-btn px-4 py-2 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition-all">
+            Mobil Oyun & Simülasyon
+          </button>
+        </div>
+      </div>
+
+      <!-- Projeler Izgarası -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="portfolioContainer">
+        
+        <!-- ÜRÜN 1: Yevmiye Takip (Utility) -->
+        <div class="portfolio-item utility glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between border-slate-800 relative overflow-hidden group">
+          <!-- Dekoratif Gradient Işıltı -->
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-sky-500/15 transition-all"></div>
+
+          <div>
+            <!-- Üst Etiketler -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/30 border border-sky-400/30 flex items-center justify-center text-sky-400 shadow-inner">
+                  <i data-lucide="calculator" class="w-7 h-7"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider block">Finans & Takip</span>
+                  <h3 class="text-2xl font-bold font-display text-white">Yevmiye Takip</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-semibold rounded-full flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Canlıda
+              </span>
+            </div>
+
+            <!-- Açıklama -->
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Çalışanlar, ustalar, taşeronlar ve serbest meslek sahipleri için tasarlanmış kurumsal seviyede yevmiye, avans ve mesai yönetim sistemi. Günlük kayıtları hassasiyetle tutar, dönemsel hakedişleri hatasız raporlar.
+            </p>
+
+            <!-- Öne Çıkan Özellikler -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>Detaylı mesai ve avans hesaplama</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>PDF ve Tablo formatında raporlama</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>İnternetsiz (Offline-First) çalışma</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                <span>Gizli & Şifreli yerel veri saklama</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- İndirme & Bağlantı Aksiyonları -->
+          <div class="pt-6 border-t border-slate-800/80 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://play.google.com/store/apps/details?id=com.newjobgames.yevmiyetakip" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 bg-slate-800/90 hover:bg-slate-700/90 text-xs font-semibold text-white rounded-xl border border-slate-700 transition shadow-sm">
+                <i data-lucide="play" class="w-4 h-4 text-emerald-400 fill-emerald-400"></i>
+                <span>Google Play'den İndir</span>
+              </a>
+              <a href="https://apps.apple.com/tr/app/yevmiye-takip/id6808986772?l=tr" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 bg-slate-800/90 hover:bg-slate-700/90 text-xs font-semibold text-white rounded-xl border border-slate-700 transition shadow-sm">
+                <i data-lucide="apple" class="w-4 h-4 text-slate-200"></i>
+                <span>App Store'dan İndir</span>
+              </a>
+            </div>
+            
+            <a href="https://newjobgames.github.io/YevmiyeDefter/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2 text-xs font-medium text-slate-400 hover:text-sky-300 transition-colors">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Yevmiye Defteri Web Portalı & Dokümantasyon</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ÜRÜN 2: Car Park Drift Simulator (Gaming) -->
+        <div class="portfolio-item gaming glass-card glass-card-hover rounded-3xl p-8 flex flex-col justify-between border-slate-800 relative overflow-hidden group">
+          <!-- Dekoratif Gradient Işıltı -->
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-500/15 transition-all"></div>
+
+          <div>
+            <!-- Üst Etiketler -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-600/30 border border-indigo-400/30 flex items-center justify-center text-indigo-400 shadow-inner">
+                  <i data-lucide="gamepad-2" class="w-7 h-7"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold text-indigo-400 uppercase tracking-wider block">Simülasyon & Drift</span>
+                  <h3 class="text-2xl font-bold font-display text-white">Car Park Drift Simulator</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 text-xs font-semibold rounded-full flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Mobil Oyun
+              </span>
+            </div>
+
+            <!-- Açıklama -->
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+              Gelişmiş araç fiziği hesaplamaları, hassas el freni dinamikleri ve milimetrik parkur testleriyle oyuncuların sürüş kabiliyetlerini zorlayan yeni nesil mobil drift ve park simülatörü.
+            </p>
+
+            <!-- Öne Çıkan Özellikler -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="zap" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <span>Gelişmiş süspansiyon ve tekerlek fiziği</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="zap" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <span>Farklı zorluk seviyelerinde onlarca etap</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="zap" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <span>Akıcı 60 FPS grafik optimizasyonu</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                <i data-lucide="zap" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <span>Kişiselleştirilebilir araç ayarları</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- İndirme & Bağlantı Aksiyonları -->
+          <div class="pt-6 border-t border-slate-800/80 space-y-3">
+            <a href="https://play.google.com/store/apps/details?id=com.newjobgames.CarParkDriftSimulator" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white rounded-xl transition shadow-lg shadow-emerald-600/20">
+              <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+              <span>Google Play'den Ücretsiz Yükle</span>
+            </a>
+            
+            <a href="https://newjobgames.github.io/car-park-drift-simulator/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2 text-xs font-medium text-slate-400 hover:text-indigo-300 transition-colors">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Oyun Web Tanıtım Sayfası ve Fragman</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about" class="py-20 bg-slate-950/60 border-y border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-400 mb-2">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Kurumsal Standartlar
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+            Neden New Job Games Çözümleri?
+          </h2>
+          <p class="text-slate-400 text-sm mt-3">
+            Sadece kod yazmıyoruz; kullanıcı odaklı, mevzuata tam uyumlu ve sürdürülebilir mobil mimariler inşa ediyoruz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Prensip 1 -->
+          <div class="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-6">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Gizlilik & KVKK Uyumluluğu</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Veri minimizasyonu prensibini benimsiyoruz. Kullanıcılarımızın finansal veya operasyonel verilerini gereksiz yere sunucularda depolamıyor, yerel şifreleme ve güvenli protokollerle koruyoruz.
+            </p>
+          </div>
+
+          <!-- Prensip 2 -->
+          <div class="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6">
+              <i data-lucide="gauge" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Düşük Kaynak Tüketimi</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Uygulamalarımız ve oyunlarımız; minimum pil ve bellek harcayacak şekilde optimize edilir. En düşük segment cihazlardan amiral gemilerine kadar kesintisiz akıcılık sağlar.
+            </p>
+          </div>
+
+          <!-- Prensip 3 -->
+          <div class="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-slate-700 transition">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6">
+              <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Sürekli Geliştirme (CI/CD)</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Kullanıcı topluluğumuzdan gelen geri bildirimleri yakından izliyoruz. Hata düzeltmeleri, yeni özellikler ve güvenlik yamalarını planlı döngülerle düzenli şekilde sunuyoruz.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="technology" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="rounded-3xl bg-gradient-to-b from-slate-900/80 to-[#0b1324] border border-slate-800 p-8 sm:p-12 relative overflow-hidden">
+        
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400 block mb-2">Geliştirme Altyapısı</span>
+          <h2 class="text-3xl font-display font-bold text-white tracking-tight">Kullandığımız Modern Teknolojiler</h2>
+          <p class="text-slate-400 text-sm mt-2">
+            Maksimum kararlılık için endüstri standardı geliştirme araçları ve SDK'lar ile çalışıyoruz.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center hover:border-sky-500/40 transition">
+            <i data-lucide="smartphone" class="w-6 h-6 mx-auto mb-2 text-sky-400"></i>
+            <div class="text-xs font-semibold text-white">Flutter / Dart</div>
+            <div class="text-[10px] text-slate-400 mt-1">Cross-Platform</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center hover:border-sky-500/40 transition">
+            <i data-lucide="code-2" class="w-6 h-6 mx-auto mb-2 text-indigo-400"></i>
+            <div class="text-xs font-semibold text-white">Swift / Kotlin</div>
+            <div class="text-[10px] text-slate-400 mt-1">Native Katman</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center hover:border-sky-500/40 transition">
+            <i data-lucide="box" class="w-6 h-6 mx-auto mb-2 text-purple-400"></i>
+            <div class="text-xs font-semibold text-white">Unity 3D</div>
+            <div class="text-[10px] text-slate-400 mt-1">Fizik Motoru</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center hover:border-sky-500/40 transition">
+            <i data-lucide="database" class="w-6 h-6 mx-auto mb-2 text-emerald-400"></i>
+            <div class="text-xs font-semibold text-white">SQLite & Hive</div>
+            <div class="text-[10px] text-slate-400 mt-1">Şifreli Depolama</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center hover:border-sky-500/40 transition">
+            <i data-lucide="git-branch" class="w-6 h-6 mx-auto mb-2 text-rose-400"></i>
+            <div class="text-xs font-semibold text-white">GitHub Actions</div>
+            <div class="text-[10px] text-slate-400 mt-1">Otomasyon & Test</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center hover:border-sky-500/40 transition">
+            <i data-lucide="shield" class="w-6 h-6 mx-auto mb-2 text-amber-400"></i>
+            <div class="text-xs font-semibold text-white">Play Integrity</div>
+            <div class="text-[10px] text-slate-400 mt-1">Hile Koruması</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto px-6 py-20">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400 block mb-2">Destek & Merak Edilenler</span>
+        <h2 class="text-3xl font-display font-bold text-white tracking-tight">Sıkça Sorulan Sorular</h2>
+        <p class="text-slate-400 text-sm mt-2">Uygulamalarımız ve veri politikalarımız hakkında temel bilgilendirmeler.</p>
+      </div>
+
+      <div class="space-y-4" id="faqAccordion">
+        
+        <!-- Soru 1 -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white hover:text-sky-300 transition-colors">
+            <span>Yevmiye Takip uygulamasındaki finansal verilerim nerede saklanıyor?</span>
+            <i data-lucide="chevron-down" id="faq-icon-1" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="faq-content-1" class="hidden px-6 pb-5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/50 pt-3">
+            Yevmiye Takip, kullanıcı mahremiyetine öncelik veren bir mimariye sahiptir. Girdiğiniz yevmiye, avans ve mesai kayıtları varsayılan olarak doğrudan cihazınızın şifreli yerel veritabanında saklanır. Bilgileriniz izniniz dışında herhangi bir harici bulut sunucusuna aktarılmaz.
+          </div>
+        </div>
+
+        <!-- Soru 2 -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white hover:text-sky-300 transition-colors">
+            <span>Car Park Drift Simulator çevrimdışı oynanabilir mi?</span>
+            <i data-lucide="chevron-down" id="faq-icon-2" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="faq-content-2" class="hidden px-6 pb-5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/50 pt-3">
+            Evet! Simülasyonun çekirdek mekaniği ve parkurları tamamen offline (çevrimdışı) çalışacak biçimde optimize edilmiştir. İnternet bağlantınız olmasa bile drift becerilerinizi geliştirebilir ve görevleri tamamlayabilirsiniz.
+          </div>
+        </div>
+
+        <!-- Soru 3 -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white hover:text-sky-300 transition-colors">
+            <span>Uygulamalarınız için kurumsal iş birliği veya özel geliştirme talebinde bulunabilir miyiz?</span>
+            <i data-lucide="chevron-down" id="faq-icon-3" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="faq-content-3" class="hidden px-6 pb-5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/50 pt-3">
+            Elbette. Ekip ve taşeron yönetimi yapan şirketler için Yevmiye Takip'in kurumsal filo/ekip sürümleri veya şirketlere özel mobil simülasyon projeleri için aşağıdaki iletişim formundan bize ulaşabilirsiniz.
+          </div>
+        </div>
+
+        <!-- Soru 4 -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+          <button onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white hover:text-sky-300 transition-colors">
+            <span>Güncellemeler hangi sıklıkla yayınlanmaktadır?</span>
+            <i data-lucide="chevron-down" id="faq-icon-4" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="faq-content-4" class="hidden px-6 pb-5 text-xs text-slate-300 leading-relaxed border-t border-slate-800/50 pt-3">
+            Ürünlerimiz düzenli olarak aylık güvenlik ve uyumluluk testlerinden geçirilir. Yeni özellik ve performans güncellemeleri mağaza standartlarına uygun olarak ortalama 4-6 haftalık periyotlarla yayınlanır.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800/70">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- İletişim Bilgileri -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-400">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> Resmî İletişim Kanalları
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+            Bizimle İletişime Geçin
+          </h2>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Ürünlerimiz hakkında öneri, hata bildirimi, ticari ortaklık veya lisanslama talepleriniz için doğrudan çekirdek ekibimize yazabilirsiniz.
+          </p>
+
+          <div class="space-y-4 pt-4">
+            <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/50 border border-slate-800/80">
+              <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">E-Posta / Destek</span>
+                <span class="text-sm font-semibold text-white">contact@newjobgames.com</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/50 border border-slate-800/80">
+              <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">Konum & Operasyon</span>
+                <span class="text-sm font-semibold text-white">Kocaeli & İstanbul / Türkiye</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-900/50 border border-slate-800/80">
+              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 block">Geri Dönüş Süresi</span>
+                <span class="text-sm font-semibold text-white">Genellikle 24 saat içinde yanıtlanır</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- İnteraktif İletişim Formu -->
+        <div class="lg:col-span-7">
+          <div class="glass-card p-8 sm:p-10 rounded-3xl border-slate-800 relative">
+            
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5" for="nameInput">Adınız Soyadınız *</label>
+                  <input type="text" id="nameInput" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1.5" for="emailInput">Kurumsal E-posta *</label>
+                  <input type="email" id="emailInput" required placeholder="ornek@sirket.com" class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5" for="subjectSelect">İlgili Konu / Ürün</label>
+                <select id="subjectSelect" class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-sm text-white focus:outline-none focus:border-sky-500 transition">
+                  <option value="yevmiye">Yevmiye Takip - Destek veya İş Birliği</option>
+                  <option value="drift">Car Park Drift Simulator - Geri Bildirim</option>
+                  <option value="partnership">Genel Ortaklık & Yatırım</option>
+                  <option value="other">Diğer Konular</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5" for="messageInput">Mesajınız *</label>
+                <textarea id="messageInput" required rows="4" placeholder="Talebinizi veya mesajınızı detaylandırınız..." class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition resize-none"></textarea>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <input type="checkbox" id="kvkkConsent" required class="rounded bg-slate-950 border-slate-800 text-sky-500 focus:ring-0">
+                <label for="kvkkConsent" class="text-xs text-slate-400">
+                  <a href="#legalModal" onclick="openLegalModal('kvkk')" class="text-sky-400 underline hover:text-sky-300">KVKK Aydınlatma Metni</a>'ni okudum, iletişim verilerimin işlenmesini onaylıyorum.
+                </label>
+              </div>
+
+              <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold rounded-xl text-sm shadow-lg shadow-sky-500/20 transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="submitBtnText">Mesajı Gönder</span>
+              </button>
+            </form>
+
+            <!-- Başarı Bildirimi (Toast / State) -->
+            <div id="formSuccessAlert" class="hidden absolute inset-0 bg-[#0f172a]/95 backdrop-blur-md rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4 animate-bounce">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2">Talebiniz Alındı!</h3>
+              <p class="text-xs text-slate-300 max-w-sm mb-6 leading-relaxed">
+                Mesajınız kurumsal posta kutumuza iletilmiştir. Yetkili ekip arkadaşlarımız en kısa sürede sizinle iletişime geçecektir.
+              </p>
+              <button onclick="resetContactForm()" class="px-5 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white rounded-lg border border-slate-700 transition">
+                Yeni Mesaj Gönder
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="legalModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[80vh] overflow-y-auto relative">
+      <button onclick="closeLegalModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
       
-      <!-- 1. Proje: Yevmiye Takip -->
-      <div class="group flex flex-col justify-between p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/90 transition-all duration-300">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-14 h-14 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
-              <i data-lucide="calculator" class="w-7 h-7"></i>
-            </div>
-            <span class="px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-medium rounded-full">
-              Yayında
-            </span>
-          </div>
-
-          <h3 class="text-2xl font-bold text-white mb-3">Yevmiye Takip</h3>
-          <p class="text-slate-400 leading-relaxed mb-6 text-sm">
-            Çalışanlar, ustalar ve serbest meslek sahipleri için sade, güvenilir yevmiye, mesai ve avans takip defteri. Aylık ve dönemsel hakedişlerinizi kolayca raporlayın.
-          </p>
-
-          <div class="space-y-2 mb-8">
-            <div class="flex items-center gap-2 text-xs text-slate-300">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
-              Detaylı kazanç, mesai ve avans raporlama
-            </div>
-            <div class="flex items-center gap-2 text-xs text-slate-300">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400"></i>
-              iOS ve Android platformlarıyla tam uyumlu
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-3 pt-6 border-t border-slate-800">
-          <div class="grid grid-cols-2 gap-3">
-            <a href="https://play.google.com/store/apps/details?id=com.newjobgames.yevmiyetakip" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg border border-slate-700 transition-colors">
-              <i data-lucide="play" class="w-4 h-4 text-emerald-400 fill-emerald-400"></i> Google Play
-            </a>
-            <a href="https://apps.apple.com/tr/app/yevmiye-takip/id6808986772?l=tr" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg border border-slate-700 transition-colors">
-              <i data-lucide="apple" class="w-4 h-4 text-slate-200"></i> App Store
-            </a>
-          </div>
-          <a href="https://newjobgames.github.io/YevmiyeDefter/" class="text-center text-xs text-slate-400 hover:text-sky-400 transition-colors py-1 flex items-center justify-center gap-1">
-            Web Tanıtım Sayfası <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- 2. Proje: Car Park Drift Simulator -->
-      <div class="group flex flex-col justify-between p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/90 transition-all duration-300">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <div class="w-14 h-14 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <i data-lucide="gamepad-2" class="w-7 h-7"></i>
-            </div>
-            <span class="px-3 py-1 bg-sky-500/10 text-sky-400 border border-sky-500/20 text-xs font-medium rounded-full">
-              Mobil Oyun
-            </span>
-          </div>
-
-          <h3 class="text-2xl font-bold text-white mb-3">Car Park Drift Simulator</h3>
-          <p class="text-slate-400 leading-relaxed mb-6 text-sm">
-            Gerçekçi araç fizikleri, hassas kontroller ve zorlu drift ile park etme parkurları. Sürüş becerilerini sonuna kadar zorlayan eğlenceli bir simülasyon.
-          </p>
-
-          <div class="space-y-2 mb-8">
-            <div class="flex items-center gap-2 text-xs text-slate-300">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400"></i>
-              Gelişmiş drift fiziği ve sürüş dinamiği
-            </div>
-            <div class="flex items-center gap-2 text-xs text-slate-300">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-400"></i>
-              Farklı engellerle donatılmış zengin parkurlar
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-3 pt-6 border-t border-slate-800">
-          <a href="https://play.google.com/store/apps/details?id=com.newjobgames.CarParkDriftSimulator" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white rounded-lg transition-colors shadow-lg shadow-emerald-600/20">
-            <i data-lucide="play" class="w-4 h-4 fill-white"></i> Google Play'den İndir
-          </a>
-          <a href="https://newjobgames.github.io/car-park-drift-simulator/" class="text-center text-xs text-slate-400 hover:text-sky-400 transition-colors py-1 flex items-center justify-center gap-1">
-            Web Tanıtım Sayfası <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Hakkımızda / Güvenilirlik -->
-  <section id="about" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800/80">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="p-6 rounded-xl bg-slate-900/30 border border-slate-800/60">
-        <i data-lucide="shield-check" class="w-8 h-8 text-sky-400 mb-4"></i>
-        <h4 class="text-lg font-bold text-white mb-2">Gizlilik ve Güven</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Kullanıcılarımızın verilerini koruyor, uygulama içi süreçlerde tam şeffaflık ve güvenliği temel ilke kabul ediyoruz.
-        </p>
-      </div>
-
-      <div class="p-6 rounded-xl bg-slate-900/30 border border-slate-800/60">
-        <i data-lucide="layout" class="w-8 h-8 text-sky-400 mb-4"></i>
-        <h4 class="text-lg font-bold text-white mb-2">Sade & Modern Tasarım</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Karmaşadan uzak, kullanıcı deneyimini merkeze alan hızlı, sezgisel ve akıcı arayüzler tasarlıyoruz.
-        </p>
-      </div>
-
-      <div class="p-6 rounded-xl bg-slate-900/30 border border-slate-800/60">
-        <i data-lucide="sparkles" class="w-8 h-8 text-sky-400 mb-4"></i>
-        <h4 class="text-lg font-bold text-white mb-2">Sürekli Gelişim</h4>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Kullanıcı geri bildirimlerine göre oyunlarımızı ve araçlarımızı düzenli güncellemelerle geliştirmeye devam ediyoruz.
-        </p>
+      <div id="legalModalContent">
+        <!-- İçerik JS ile dinamik doldurulur -->
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Footer -->
-  <footer id="contact" class="border-t border-slate-800 bg-[#070a11]">
-    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-500/30 flex items-center justify-center font-bold text-sky-400 text-xs">
-          NJ
+  <footer class="bg-[#05070d] border-t border-slate-800/80 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/60">
+        <!-- Şirket Künyesi -->
+        <div class="md:col-span-1 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-white text-xs">
+              NJ
+            </div>
+            <span class="text-base font-bold font-display tracking-tight text-white">New Job Games</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Mobil finans ve interaktif oyun alanında kullanıcı merkezli, bağımsız ve kurumsal ürün geliştirme stüdyosu.
+          </p>
         </div>
-        <p class="text-xs text-slate-500">
+
+        <!-- Ürünler -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">Ürünlerimiz</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><a href="https://play.google.com/store/apps/details?id=com.newjobgames.yevmiyetakip" target="_blank" class="hover:text-sky-400 transition-colors">Yevmiye Takip (Google Play)</a></li>
+            <li><a href="https://apps.apple.com/tr/app/yevmiye-takip/id6808986772?l=tr" target="_blank" class="hover:text-sky-400 transition-colors">Yevmiye Takip (App Store)</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.newjobgames.CarParkDriftSimulator" target="_blank" class="hover:text-sky-400 transition-colors">Car Park Drift Simulator</a></li>
+            <li><a href="https://newjobgames.github.io/YevmiyeDefter/" target="_blank" class="hover:text-sky-400 transition-colors">Yevmiye Defter Portalı</a></li>
+          </ul>
+        </div>
+
+        <!-- Kurumsal & Standartlar -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">Hukuk & Gizlilik</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li><button onclick="openLegalModal('privacy')" class="hover:text-sky-400 transition-colors text-left">Gizlilik Politikası (Privacy)</button></li>
+            <li><button onclick="openLegalModal('kvkk')" class="hover:text-sky-400 transition-colors text-left">KVKK & GDPR İlkeleri</button></li>
+            <li><button onclick="openLegalModal('terms')" class="hover:text-sky-400 transition-colors text-left">Kullanım Koşulları</button></li>
+            <li><button onclick="openLegalModal('cookies')" class="hover:text-sky-400 transition-colors text-left">Çerez ve Depolama Politikası</button></li>
+          </ul>
+        </div>
+
+        <!-- İletişim & Sosyal -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">Bağlantılar</h4>
+          <div class="flex items-center gap-3 mb-4">
+            <a href="https://github.com/newjobgames" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition" aria-label="GitHub">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:contact@newjobgames.com" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition" aria-label="E-posta">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Resmî açık kaynak depolarımız ve ürün web alanlarımız GitHub Pages altyapısı üzerinde barındırılmaktadır.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Alt Telif & Bildirim -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
           &copy; 2026 New Job Games. Tüm hakları saklıdır.
-        </p>
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Sistemler Operasyonel
+          </span>
+          <span>Sürüm: 2.4.0 (Enterprise)</span>
+        </div>
       </div>
 
-      <div class="flex items-center gap-6 text-xs text-slate-400">
-        <a href="https://newjobgames.github.io/YevmiyeDefter/" class="hover:text-white transition-colors">Gizlilik Politikası</a>
-        <a href="https://github.com/newjobgames" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
-      </div>
     </div>
   </footer>
 
   <script>
-    // Lucide ikonlarını başlat
-    lucide.createIcons();
+    // Lucide ikonlarını ilk yüklemede oluştur
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      initCounters();
+    });
+
+    // 1. Mobil Menü Açma/Kapatma
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // 2. Portföy Sekmeleri Filtreleme
+    function filterPortfolio(category) {
+      const items = document.querySelectorAll('.portfolio-item');
+      const buttons = document.querySelectorAll('.portfolio-filter-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-sky-500', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-400');
+      });
+
+      const activeBtn = document.getElementById('filter-' + category);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-sky-500', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-400');
+      }
+
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // 3. SSS Akordeon Fonksiyonu
+    function toggleFaq(id) {
+      const content = document.getElementById('faq-content-' + id);
+      const icon = document.getElementById('faq-icon-' + id);
+      
+      const isHidden = content.classList.contains('hidden');
+
+      // Diğerlerini kapat (opsiyonel temiz görünüm)
+      for (let i = 1; i <= 4; i++) {
+        const c = document.getElementById('faq-content-' + i);
+        const ic = document.getElementById('faq-icon-' + i);
+        if (c && ic) {
+          c.classList.add('hidden');
+          ic.classList.remove('rotate-180');
+        }
+      }
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    // 4. İletişim Formu Gönderim Simülasyonu
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('submitBtnText');
+      const alertBox = document.getElementById('formSuccessAlert');
+
+      // Yükleme durumu
+      btnText.innerText = 'İletiliyor...';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        alertBox.classList.remove('hidden');
+        btnText.innerText = 'Mesajı Gönder';
+        submitBtn.disabled = false;
+        lucide.createIcons();
+      }, 700);
+    }
+
+    function resetContactForm() {
+      const form = document.getElementById('contactForm');
+      const alertBox = document.getElementById('formSuccessAlert');
+      form.reset();
+      alertBox.classList.add('hidden');
+    }
+
+    // 5. İstatistik Sayacı Animasyonu
+    function initCounters() {
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const speed = 25;
+        const increment = target / 60;
+
+        const updateCount = () => {
+          count += increment;
+          if (count < target) {
+            counter.innerText = Math.ceil(count).toLocaleString('tr-TR');
+            setTimeout(updateCount, speed);
+          } else {
+            counter.innerText = target.toLocaleString('tr-TR');
+          }
+        };
+        updateCount();
+      });
+    }
+
+    // 6. Yasal Metin Modalı (KVKK & Gizlilik)
+    const legalTexts = {
+      kvkk: {
+        title: "KVKK & Kişisel Verilerin Korunması Aydınlatma Metni",
+        body: `
+          <p class="mb-3 text-slate-300">New Job Games olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca veri güvenliğinizi azami düzeyde gözetmekteyiz.</p>
+          <h5 class="font-bold text-white mb-1 text-sm">1. Veri Sorumlusu</h5>
+          <p class="mb-3 text-slate-300">New Job Games Studio nezdinde toplanan temel iletişim bilgileri yalnızca tarafınızla iletişime geçmek amacıyla işlenmektedir.</p>
+          <h5 class="font-bold text-white mb-1 text-sm">2. Verilerin İşlenme Amacı</h5>
+          <p class="mb-3 text-slate-300">Yevmiye Takip gibi ürünlerimizde finansal kayıtlar doğrudan kullanıcının kendi cihazında şifreli yerel veritabanında tutulmakta, sunucularımıza taşınmamaktadır.</p>
+        `
+      },
+      privacy: {
+        title: "Gizlilik Politikası (Privacy Policy)",
+        body: `
+          <p class="mb-3 text-slate-300">Bu gizlilik politikası, New Job Games tarafından sağlanan mobil uygulamalar ve web servisleri için geçerlidir.</p>
+          <p class="mb-3 text-slate-300">Uygulamalarımız üçüncü taraf reklam ağları ve analitik sağlayıcılar haricinde hiçbir kişisel tanımlayıcıyı depolamaz ve üçüncü taraflara satmaz. Çevrimdışı modda çalışan araçlarımızda tüm hesaplamalar kullanıcının cihazında gerçekleştirilir.</p>
+        `
+      },
+      terms: {
+        title: "Kullanım Şartları",
+        body: `
+          <p class="mb-3 text-slate-300">New Job Games tarafından sunulan uygulamaları indirip kullanarak uygulama mağazası şartlarını ve stüdyomuzun adil kullanım ilkelerini kabul etmiş sayılırsınız.</p>
+        `
+      },
+      cookies: {
+        title: "Çerez ve Depolama İlkeleri",
+        body: `
+          <p class="mb-3 text-slate-300">Web sitemizde yalnızca ziyaret deneyimini optimize eden teknik çerezler kullanılmaktadır. Hiçbir hassas kullanıcı verisi çerezlerde tutulmaz.</p>
+        `
+      }
+    };
+
+    function openLegalModal(type) {
+      const modal = document.getElementById('legalModal');
+      const container = document.getElementById('legalModalContent');
+      const item = legalTexts[type] || legalTexts.privacy;
+
+      container.innerHTML = `
+        <h3 class="text-lg font-bold text-white mb-4 border-b border-slate-800 pb-3">${item.title}</h3>
+        <div class="text-xs leading-relaxed">${item.body}</div>
+        <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end">
+          <button onclick="closeLegalModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg">Kapat</button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeLegalModal() {
+      const modal = document.getElementById('legalModal');
+      modal.classList.add('hidden');
+    }
+
+    // 7. Basit Dil Seçeneği Göstergesi
+    let currentLang = 'TR';
+    function toggleLanguage() {
+      currentLang = currentLang === 'TR' ? 'EN' : 'TR';
+      document.getElementById('currentLangLabel').innerText = currentLang;
+    }
   </script>
 </body>
 </html>
